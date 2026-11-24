@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "respect"
+version = "1.0.0"
+description = "RESPECT: REstframe SPECtral Transformer, a self-supervised embedding model for quasar spectra"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.20",
+    "astropy>=5.0",
+    "matplotlib>=3.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+tracking = [
+    "swanlab>=0.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

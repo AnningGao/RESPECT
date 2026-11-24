@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments and credentials
+.env
+.venv/
+venv/
+
+# Data, model weights and run outputs
+data/
+runs/
+*.pt
+*.fits
+*.npy
+*.npz

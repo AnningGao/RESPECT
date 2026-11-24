@@ -1,0 +1,169 @@
+# =============================================================
+# RESPECT — configuration of the released model
+# =============================================================
+# One GPU:
+#   python main.py --config config.yaml
+#
+# Several GPUs (DDP through torchrun):
+#   torchrun --nproc_per_node=4 main.py --config config.yaml
+#
+# Override a value on the command line with dot notation:
+#   python main.py --config config.yaml --training.n_epochs 100
+#
+# The released model was trained with these values on 4 GPUs
+# (batch_size is per GPU).
+# =============================================================
+
+
+# "train", "embed", or "train+embed"
+mode: train+embed
+
+# true: print to the terminal (no training_log.txt), no SwanLab, no config
+# dump, and a checkpoint after every epoch.
+debug: false
+
+
+# -------------------------------------------------------------
+# Data
+# -------------------------------------------------------------
+data:
+  # FITS file of spectra on a common LOG-UNIFORM wavelength grid.
+  # See README.md for the file layout.
+  file: data/spectra_loglam.fits
+
+  # Optional inclusive cuts on the catalog (null = no cut).
+  z_min: 0.0
+  z_max: null
+  snr_min: 0.001                     # removes rows with zero or negative S/N
+  snr_max: null
+
+
+# -------------------------------------------------------------
+# Model
+# -------------------------------------------------------------
+model:
+  d_model: 128                       # Embedding dimension
+
+  # Tokenizer: sequence_len overlapping flux patches of
+  # (grid length // sequence_len + 2 * overlap_size) pixels.
+  sequence_len: 512
+  overlap_size: 4
+
+  # Transformer encoder
+  nhead: 8
+  num_layers: 4
+  dim_feedforward: 512
+  dropout: 0.1
+
+  # A token is excluded from attention when this fraction of its pixels is
+  # invalid (error == 0). 0.01 = one invalid pixel is sufficient.
+  token_drop_threshold: 0.01
+
+  # Random phase padding: the model grid gets round(pad_max_dex / grid step)
+  # extra pixels on the blue side, and each training view is placed at a
+  # random offset in it. Here 2.578e-3 / 5.604e-5 = 46 px (about 3 tokens).
+  # 0.0 = off.
+  pad_max_dex: 2.578e-3
+
+  # MLP projection head for the contrastive loss. The embeddings are the
+  # output before the head.
+  use_projection_head: true
+
+
+# -------------------------------------------------------------
+# Augmentation (see respect/augmentation.py for each option)
+# -------------------------------------------------------------
+augmentation:
+  N_replicas: 2                      # Augmented copies of each spectrum
+  include_original: true             # The original spectrum is one more view
+
+  if_random_noise: true
+  target_snr: 3.0                    # The largest added noise gives this S/N
+  p_zero_noise: 0.1                  # Probability of no added noise
+
+  if_random_median_filter: true
+
+  if_random_power_law: true
+  power_law_index_range: [-1.0, 1.0]
+  power_law_max_deviation: 2.0
+
+  if_random_mask: true
+  max_mask_fraction: 0.9
+  mask_ratio_gamma: 8.0              # Mean masked fraction = 0.9 / (8 + 1)
+  p_no_mask: 0.1
+  max_pieces: 5
+
+  # Emission-line protection: rest-frame line list (Angstrom).
+  emission_lines: [1215.67, 1240.81, 1399.8, 1549.48, 1908.73, 2798.75, 4862.68, 6564.61]
+  emission_protect_velocity: 3000.0  # km/s
+  p_protect_emission: 0.5
+  max_protected_lines: 8
+
+  # Random edge trimming: up to round(1.429e-2 / 5.604e-5) = 255 px per edge.
+  edge_trim_max_dex: 1.429e-2
+
+
+# -------------------------------------------------------------
+# Loss (NT-Xent)
+# -------------------------------------------------------------
+loss:
+  temperature: 0.1
+
+
+# -------------------------------------------------------------
+# Optimizer (any class of torch.optim; other keys are its arguments)
+# -------------------------------------------------------------
+optimizer:
+  name: AdamW
+  lr: 1.0e-4
+  weight_decay: 1.0e-2               # Weight matrices only
+
+
+# -------------------------------------------------------------
+# Learning-rate scheduler (any class of torch.optim.lr_scheduler,
+# stepped once per epoch). Remove this section for a constant rate.
+# -------------------------------------------------------------
+scheduler:
+  name: CosineAnnealingWarmRestarts
+  T_0: 50
+  T_mult: 1
+
+
+# -------------------------------------------------------------
+# Training
+# -------------------------------------------------------------
+training:
+  n_epochs: 50
+  batch_size: 192                    # Per GPU (3 views x 192 = 576 rows per GPU)
+  log_interval: 20                   # Print the loss every N batches
+  device: cuda
+  save_path: runs/respect            # Checkpoints, log, loss curve, embeddings
+  num_workers: 4
+  checkpoint_every: 10               # Epochs between checkpoints
+  resume: true                       # Continue from the newest checkpoint in save_path
+  compile: true                      # torch.compile the training model
+  use_swanlab: false                 # Experiment tracking (pip install swanlab)
+
+
+# -------------------------------------------------------------
+# SwanLab (used only when training.use_swanlab is true)
+# -------------------------------------------------------------
+swanlab:
+  env_file: .env                     # Optional KEY=VALUE file with SWANLAB_API_KEY
+  experiment_name: respect
+  description: null
+  logdir: null
+  mode: cloud
+
+
+# -------------------------------------------------------------
+# Embedding extraction
+# -------------------------------------------------------------
+inference:
+  checkpoint: null                   # null = newest checkpoint in training.save_path
+  data_file: null                    # null = data.file
+  batch_size: 512
+  device: cuda
+  num_workers: 4
+  output_file: null                  # null = {training.save_path}/embeddings.fits
+  overwrite: true
