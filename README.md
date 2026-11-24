@@ -117,8 +117,6 @@ src/respect/
     builder.py              builds the model and the training components from a config
     config.py               YAML loading and command-line overrides
     utils.py                log-grid helpers, median filter
-scripts/
-    convert_qsoclr_checkpoint.py   converts a checkpoint of the development code
 ```
 
 ## License
