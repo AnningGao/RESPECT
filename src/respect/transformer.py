@@ -1,3 +1,4 @@
+import torch
 import torch.nn as nn
 
 
@@ -13,6 +14,7 @@ class TransformerEncoder(nn.Module):
 
     def __init__(self, d_model, nhead, num_layers, dim_feedforward=2048, dropout=0.1):
         super().__init__()
+        self.nhead = nhead
         self.layers = nn.ModuleList([
             nn.TransformerEncoderLayer(d_model, nhead, dim_feedforward, dropout,
                                        batch_first=True)
@@ -31,6 +33,20 @@ class TransformerEncoder(nn.Module):
             (output, attn_weights_list); the list is empty unless
             return_attention is True.
         """
+        # PyTorch's attention fails on CUDA when batch * nhead * S^2 reaches
+        # 2^31 (seen with torch 2.11 in eval mode: 1,021 spectra of 513
+        # tokens). Larger batches are run in parts; the result is the same.
+        batch, seq = src.shape[:2]
+        limit = max(1, (2 ** 31 - 1) // (self.nhead * seq * seq))
+        if batch > limit:
+            parts = [self.forward(src[i:i + limit],
+                                  None if key_padding_mask is None
+                                  else key_padding_mask[i:i + limit],
+                                  return_attention)
+                     for i in range(0, batch, limit)]
+            return (torch.cat([p[0] for p in parts]),
+                    [torch.cat(layer) for layer in zip(*[p[1] for p in parts])])
+
         attn_weights_list = []
         for layer in self.layers:
             if return_attention:

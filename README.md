@@ -100,6 +100,13 @@ In Python, the embedding is the output of the model at index 0:
 embedding = model(spectrum, z)[:, 0]   # spectrum: (B, 2, L) [flux, error]; z: (B,)
 ```
 
+## Downstream analyses
+
+The analysis code of the paper is in [`downstream/`](downstream/): spectral similarity and
+Type II candidates, outlier detection, BAL classification, redshift offsets, and the attention
+of the encoder. See [`downstream/README.md`](downstream/README.md). It needs more packages:
+`pip install -e ".[downstream]"`.
+
 ## Code layout
 
 ```
@@ -117,6 +124,8 @@ src/respect/
     builder.py              builds the model and the training components from a config
     config.py               YAML loading and command-line overrides
     utils.py                log-grid helpers, median filter
+    downstream.py           shared tools of the downstream analyses
+downstream/                 analysis code of the paper (see downstream/README.md)
 ```
 
 ## License
