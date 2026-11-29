@@ -27,7 +27,7 @@ paper text" for the tables and the pools).
 A FITS table (first extension) with the columns `TARGETID`, `Z`, `SNR` and `EMBEDDING`.
 Two tables have this format:
 
-- the released data table `respect_desi_dr1.fits` (1,443,974 spectra);
+- the released embedding table `respect_desi_dr1_embeddings.fits` (1,443,974 spectra);
 - an output of `downstream/embed.py --region whole`.
 
 The option `--zwarn0` also needs a column `ZWARN` (the redshift warning of the DESI
@@ -39,21 +39,21 @@ has it when the catalog of the spectra file has it.
 ```bash
 # 1. Redshift of the nearest neighbours (66 % and 2 %)
 python downstream/similarity/neighbours.py redshift \
-    --embeddings respect_desi_dr1.fits --out redshift.json
+    --embeddings respect_desi_dr1_embeddings.fits --out redshift.json
 
 # 2. Similarity to the nearest neighbour in the pool with SNR > 5
 python downstream/similarity/neighbours.py similarity \
-    --embeddings respect_desi_dr1.fits --snr-min 5 --out nearest.npz
+    --embeddings respect_desi_dr1_embeddings.fits --snr-min 5 --out nearest.npz
 
 # 3. The three nearest neighbours of the five example spectra of the figure
 python downstream/similarity/neighbours.py knn \
-    --embeddings respect_desi_dr1.fits --snr-min 5 --k 3 --out cards.csv \
+    --embeddings respect_desi_dr1_embeddings.fits --snr-min 5 --k 3 --out cards.csv \
     --targetids 39632966833409685 39627636690911985 \
                 39627873136411345 39628526592197857 39628286845784563
 
 # 4. UMAP projection
 python downstream/similarity/umap_projection.py \
-    --embeddings respect_desi_dr1.fits --out umap.npz
+    --embeddings respect_desi_dr1_embeddings.fits --out umap.npz
 ```
 
 The first two TARGETIDs of command 3 are the ordinary quasars at z = 2.22 and z = 0.33.

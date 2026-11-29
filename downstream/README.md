@@ -57,8 +57,8 @@ python downstream/embed.py --checkpoint respect_weights.pt --config config.yaml 
 
 Options select the spectra (`--snr-min`, `--z-min`, `--z-max`, `--zwarn0`), and `--mask-junk`
 removes pixels with extreme uncertainties before the encoder reads them. For the whole
-spectrum without cuts, the `EMBEDDING` column of the released data table
-(`respect_desi_dr1.fits`) holds the same embeddings.
+spectrum without cuts, the released embedding table
+(`respect_desi_dr1_embeddings.fits`) holds the same embeddings.
 
 The functions that the scripts share (model loading, row reading, wavelength windows, the
 embedding call) are in `respect.downstream`.

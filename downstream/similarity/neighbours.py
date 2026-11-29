@@ -9,7 +9,7 @@ Sub-commands:
   knn         The k nearest neighbours of given TARGETIDs inside a pool.
 
 The input is a FITS table (first extension) with the columns TARGETID, Z, SNR
-and EMBEDDING: the released data table, or an output of
+and EMBEDDING: the released embedding table, or an output of
 ``downstream/embed.py --region whole``. The option ``--zwarn0`` also needs a
 column ZWARN.
 
