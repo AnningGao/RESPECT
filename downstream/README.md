@@ -16,9 +16,9 @@ Each directory has a `README.md` with the numbers that it reproduces, its inputs
 commands in order, its outputs, its compute cost, and the points where the code differs from
 the text of the paper.
 
-The results that need visual inspection by a person are not reproduced here. For the
-three-class BAL classifier of Section 5 the training code is included, and you supply the
-labels.
+The visual inspections of the paper are not part of this code. Their results are in the data
+release, as CSV files. For the three-class BAL classifier of Section 5 the training code is
+included, and the data release holds its labels.
 
 ## Setup
 

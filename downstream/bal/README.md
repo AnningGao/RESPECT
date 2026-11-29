@@ -73,6 +73,10 @@ The paper uses 1,450 training labels of one inspector. 1,000 of them have a fold
 of a spectrum is `numpy.random.default_rng(0).integers(0, 5, 300728)` at its position in the
 BAL sample sorted by `TARGETID`. The 300 test labels are in a second table of the same format.
 
+The data release holds the two tables of the paper in this format:
+`respect_desi_dr1_vi_bal_train.csv` and `respect_desi_dr1_vi_bal_test.csv`. They have two more
+columns, `Z` and `SNR`, which the script does not use.
+
 ## Commands
 
 Run the commands from the root of the repository.
