@@ -17,8 +17,7 @@ its distance, in the embedding space, from the spectra at the same redshift.
 | Ten largest scores | D2 from 953 to 556, z from 0.10 to 4.69 |
 
 The visual inspection of the outliers (the fractions judged unusual, the classes, the matched
-control spectra) is not part of this code. Its results are in the data release
-(`respect_desi_dr1_vi_outliers.csv`).
+control spectra) is not part of this code.
 
 ## Method
 

@@ -78,9 +78,6 @@ Main properties:
 | `respect_desi_dr1_embeddings.fits` | Embeddings of the 1,443,974 DESI DR1 quasar spectra. |
 | `respect_desi_dr1_bal.fits` | C IV absorption class probabilities (*BAL*, *narrow*, *none*) of 300,728 spectra. |
 | `respect_desi_dr1_zoffset.fits` | Predicted redshift offsets, their uncertainties and flags, for 581,890 spectra. |
-| `respect_desi_dr1_vi_outliers.csv` | Visual inspection (VI) results for the 333 outliers and 666 control spectra. |
-| `respect_desi_dr1_vi_bal_train.csv`, `respect_desi_dr1_vi_bal_test.csv` | VI results for C IV absorption: the 1,450 training labels and the 300 test labels of the three-class classifier. |
-| `respect_desi_dr1_vi_zoffset.csv` | VI results for the redshifts of 2,603 spectra. |
 
 The data release has its own README with the definition of each column.
 
