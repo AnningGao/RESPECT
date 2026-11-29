@@ -75,7 +75,9 @@ BAL sample sorted by `TARGETID`. The 300 test labels are in a second table of th
 
 The data release holds the two tables of the paper in this format:
 `respect_desi_dr1_vi_bal_train.csv` and `respect_desi_dr1_vi_bal_test.csv`. They have two more
-columns, `Z` and `SNR`, which the script does not use.
+columns, `Z` and `SNR`, which the script does not use. The training table has no `fold`
+column. Run the script with `--fits full` for it: the other fits are for the out-of-fold
+prediction, which needs the folds.
 
 ## Commands
 
