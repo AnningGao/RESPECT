@@ -2,6 +2,9 @@
 
 **RE**stframe **SPEC**tral **T**ransformer: a self-supervised embedding model for quasar spectra.
 
+**Interactive explorer: <https://anninggao.github.io/RESPECT-explorer/>** (a 3D map of the
+embeddings; see [below](#interactive-explorer))
+
 <p align="center">
   <img src="docs/overview.png" alt="Overview of RESPECT: pretraining and downstream applications" width="85%">
 </p>
@@ -66,6 +69,21 @@ Main properties:
 - **Augmentations that reduce redshift shortcuts.** Random phase padding and random edge
   trimming stop the model from reading the redshift from the token lattice and from the
   edges of the wavelength coverage.
+
+## Interactive explorer
+
+<p align="center">
+  <a href="https://anninggao.github.io/RESPECT-explorer/">
+    <img src="docs/explorer.jpg" alt="RESPECT explorer: a 3D map of 1.44 million DESI DR1 quasar spectra" width="70%">
+  </a>
+</p>
+
+The [RESPECT explorer](https://anninggao.github.io/RESPECT-explorer/) is a web page with an
+interactive 3D map of the embeddings of the DESI DR1 quasar spectra. Each point is one
+spectrum, and a click on a point shows the spectrum. The page has a mode for each result of
+the paper: nearest neighbors, Type II candidates, BAL class probabilities and predicted
+redshift offsets. The source of the page is at
+<https://github.com/AnningGao/RESPECT-explorer>.
 
 ## Released data
 
